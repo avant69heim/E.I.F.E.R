@@ -1,0 +1,45 @@
+/**
+ * Shared SCSS mixins + breakpoints.
+ *
+ * Breakpoints MUST be SCSS variables: CSS custom properties cannot be used
+ * inside media-query conditions. Everything else (colors, spacing) stays as
+ * runtime custom properties.
+ */
+
+$bp-sm: 480px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+
+/// Mobile-first-friendly max-width helper: `@include respond-to(md) { ... }`
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == sm {
+    @media (max-width: $bp-sm) {
+      @content;
+    }
+  } @else if $breakpoint == md {
+    @media (max-width: $bp-md) {
+      @content;
+    }
+  } @else if $breakpoint == lg {
+    @media (max-width: $bp-lg) {
+      @content;
+    }
+  } @else {
+    @error 'respond-to(): unknown breakpoint "#{$breakpoint}".';
+  }
+}
+
+/// Centered, padded content wrapper.
+@mixin container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-lg);
+}
+
+/// Consistent keyboard focus indicator.
+@mixin focus-ring {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}

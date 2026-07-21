@@ -1,0 +1,172 @@
+@use 'mixins' as *;
+
+.footer {
+  background: var(--color-surface-dark);
+  color: color-mix(in srgb, var(--color-text-inverse) 78%, transparent);
+}
+
+.footer__bleed {
+  padding-inline: clamp(1.5rem, 5vw, 6rem);
+}
+
+.footer__top {
+  display: grid;
+  grid-template-columns: 1.25fr 1.75fr;
+  gap: var(--space-2xl);
+  padding-block: var(--space-3xl) var(--space-2xl);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text-inverse) 12%, transparent);
+}
+
+.footer__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--color-text-inverse);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.2rem;
+
+  img {
+    border-radius: var(--radius-sm);
+  }
+}
+.footer__tagline {
+  margin-top: var(--space-sm);
+  max-width: 38ch;
+  font-size: 0.95rem;
+}
+
+.footer__prof {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+.footer__prof-avatar {
+  border-radius: 50%;
+}
+.footer__prof-name {
+  color: var(--color-text-inverse);
+  font-weight: 700;
+}
+.footer__prof-role {
+  font-size: 0.85rem;
+}
+
+.footer__contact {
+  display: grid;
+  gap: var(--space-xs);
+  margin-top: var(--space-md);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.92rem;
+    transition: color var(--transition);
+
+    &:hover {
+      color: var(--color-primary-light);
+    }
+
+    svg {
+      flex: none;
+    }
+  }
+}
+.footer__wa {
+  color: #25d366;
+  font-weight: 600;
+
+  &:hover {
+    color: #4ae07f;
+  }
+}
+
+.footer__cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+.footer__col-title {
+  margin-bottom: var(--space-sm);
+  color: var(--color-text-inverse);
+  font-size: 0.95rem;
+}
+.footer__col li + li {
+  margin-top: var(--space-xs);
+}
+.footer__link {
+  font-size: 0.95rem;
+  /* Long values (e.g. email addresses) must wrap instead of overflowing
+     the narrow footer columns on phones. */
+  overflow-wrap: anywhere;
+  transition: color var(--transition);
+
+  &:hover {
+    color: var(--color-primary-light);
+  }
+}
+
+.footer__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  padding-block: var(--space-lg);
+}
+.footer__copy {
+  font-size: 0.85rem;
+}
+.footer__credit {
+  font-size: 0.85rem;
+}
+.footer__credit-link {
+  font-weight: 600;
+  color: var(--color-primary-light);
+  transition: color var(--transition);
+
+  &:hover {
+    color: var(--color-text-inverse);
+  }
+}
+.footer__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+.footer__social {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-text-inverse) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-text-inverse) 14%, transparent);
+  color: var(--color-text-inverse);
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    transform var(--transition);
+
+  &:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+  }
+}
+@include respond-to(md) {
+  .footer__top {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+  .footer__cols {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer__bar {
+    justify-content: center;
+    text-align: center;
+  }
+}

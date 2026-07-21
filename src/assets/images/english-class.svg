@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" fill="none" role="img" aria-label="Conversación de una clase de inglés en vivo">
+  <defs>
+    <linearGradient id="ecbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101a0a" />
+      <stop offset="1" stop-color="#0b1120" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="860" fill="url(#ecbg)" />
+
+  <!-- Teacher bubbles (lime), student bubbles (dark, lime outline) -->
+  <g font-family="Arial, Helvetica, sans-serif" font-size="30">
+    <rect x="120" y="80" width="560" height="104" rx="28" fill="#84cc16" />
+    <text x="156" y="142" fill="#0a0a0a" font-weight="700">Hello! How are you today?</text>
+
+    <rect x="620" y="228" width="460" height="104" rx="28" fill="#182a12" stroke="#84cc16" stroke-opacity="0.5" stroke-width="1.5" />
+    <text x="656" y="290" fill="#ffffff" font-weight="600">I'm great, thanks!</text>
+
+    <rect x="120" y="376" width="600" height="104" rx="28" fill="#84cc16" />
+    <text x="156" y="438" fill="#0a0a0a" font-weight="700">Tell me about your weekend.</text>
+
+    <rect x="600" y="524" width="480" height="104" rx="28" fill="#182a12" stroke="#84cc16" stroke-opacity="0.5" stroke-width="1.5" />
+    <text x="636" y="586" fill="#ffffff" font-weight="600">I traveled to the coast.</text>
+
+    <rect x="120" y="672" width="440" height="104" rx="28" fill="#84cc16" />
+    <text x="156" y="734" fill="#0a0a0a" font-weight="700">Perfect. Great job!</text>
+  </g>
+</svg>

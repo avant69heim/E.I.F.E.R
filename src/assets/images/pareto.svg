@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" fill="none" role="img" aria-label="Principio de Pareto: pocas causas producen la mayoría de los resultados">
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101a0a" />
+      <stop offset="1" stop-color="#0b1120" />
+    </linearGradient>
+    <linearGradient id="pbar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a3e635" />
+      <stop offset="1" stop-color="#4d7c0f" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="860" fill="url(#pbg)" />
+
+  <!-- Vital-few highlight zone (first two causes) -->
+  <rect x="132" y="160" width="288" height="540" rx="8" fill="#84cc16" opacity="0.08" />
+
+  <!-- 80% reference line -->
+  <line x1="120" y1="240" x2="1080" y2="240" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="9 9" />
+  <text x="1020" y="228" fill="#ffffff" fill-opacity="0.75" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">80%</text>
+  <text x="620" y="170" fill="#ffffff" fill-opacity="0.85" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">80% de los resultados</text>
+
+  <!-- Baseline -->
+  <line x1="120" y1="700" x2="1080" y2="700" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2" />
+
+  <!-- Causes ordered by impact -->
+  <g>
+    <rect x="150" y="230" width="96" height="470" rx="6" fill="url(#pbar)" />
+    <rect x="300" y="410" width="96" height="290" rx="6" fill="url(#pbar)" />
+    <rect x="450" y="530" width="96" height="170" rx="6" fill="url(#pbar)" opacity="0.82" />
+    <rect x="600" y="600" width="96" height="100" rx="6" fill="url(#pbar)" opacity="0.68" />
+    <rect x="750" y="640" width="96" height="60" rx="6" fill="url(#pbar)" opacity="0.55" />
+    <rect x="900" y="665" width="96" height="35" rx="6" fill="url(#pbar)" opacity="0.45" />
+  </g>
+
+  <!-- Cumulative results curve -->
+  <polyline points="198,480 348,350 498,275 648,230 798,205 948,190" fill="none" stroke="#bef264" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <g fill="#bef264">
+    <circle cx="198" cy="480" r="6" />
+    <circle cx="348" cy="350" r="6" />
+    <circle cx="498" cy="275" r="8" stroke="#0b1120" stroke-width="2" />
+    <circle cx="648" cy="230" r="6" />
+    <circle cx="798" cy="205" r="6" />
+    <circle cx="948" cy="190" r="6" />
+  </g>
+
+  <text x="276" y="756" fill="#a3e635" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="middle">EL 20% VITAL</text>
+  <text x="600" y="820" fill="#ffffff" fill-opacity="0.45" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="middle">Causas ordenadas por impacto →</text>
+</svg>

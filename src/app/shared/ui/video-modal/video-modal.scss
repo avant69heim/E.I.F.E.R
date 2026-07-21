@@ -1,0 +1,74 @@
+.vm {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: var(--space-lg);
+  background: rgba(2, 6, 23, 0.8);
+  backdrop-filter: blur(6px);
+  animation: vm-fade 180ms ease;
+}
+
+.vm__dialog {
+  position: relative;
+  animation: vm-rise 220ms ease;
+}
+
+/* Vertical 9:16 frame, sized by height so it fits any screen (phones too). */
+.vm__frame {
+  position: relative;
+  width: min(400px, 92vw, calc(80vh * 9 / 16));
+  aspect-ratio: 9 / 16;
+  margin-inline: auto;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #000;
+  box-shadow: var(--shadow-lg);
+
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}
+
+.vm__close {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  z-index: 1;
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-full);
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transition: background var(--transition);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+}
+
+@keyframes vm-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vm-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

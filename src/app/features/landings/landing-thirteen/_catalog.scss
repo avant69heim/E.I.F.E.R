@@ -1,0 +1,269 @@
+@use 'mixins' as *;
+
+/* Training catalog — courses (individual) as rich cards, then a B2B
+   in-company block with its own conversion path. */
+.m13-catalog {
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+  background: var(--color-bg-alt);
+}
+.m13-catalog__sub {
+  margin-top: var(--space-sm);
+  max-width: 68ch;
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+}
+.m13-cat-label {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--m13-accent-text);
+}
+.m13-cat-label--ondark {
+  color: var(--color-primary-light);
+}
+
+/* Course cards */
+.m13-progrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+.m13-procard {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    'icon body'
+    'cta  cta';
+  gap: var(--space-md) var(--space-lg);
+  padding: var(--space-xl);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-primary);
+    box-shadow: 0 20px 44px color-mix(in srgb, var(--color-primary) 16%, transparent);
+  }
+}
+/* Flagship spans the full row and inverts to the lime accent. */
+.m13-procard--flag {
+  grid-column: 1 / -1;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: 'icon body cta';
+  align-items: center;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--m13-ink);
+}
+.m13-procard__icon {
+  grid-area: icon;
+  display: inline-grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-primary) 16%, transparent);
+  color: var(--m13-accent-text);
+}
+.m13-procard--flag .m13-procard__icon {
+  background: color-mix(in srgb, var(--m13-ink) 12%, transparent);
+  color: var(--m13-ink);
+}
+.m13-procard__body {
+  grid-area: body;
+}
+.m13-procard__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+.m13-procard__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+.m13-procard__flag {
+  padding: 0.1rem 0.6rem;
+  border-radius: var(--radius-full);
+  background: var(--m13-ink);
+  color: var(--color-primary);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.m13-procard__text {
+  margin-top: var(--space-xs);
+  color: var(--color-text-muted);
+  font-size: 0.96rem;
+}
+.m13-procard--flag .m13-procard__text {
+  color: color-mix(in srgb, var(--m13-ink) 78%, transparent);
+}
+.m13-procard__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+
+  svg {
+    color: var(--m13-accent-text);
+  }
+}
+.m13-procard--flag .m13-procard__meta li {
+  color: color-mix(in srgb, var(--m13-ink) 72%, transparent);
+}
+.m13-procard--flag .m13-procard__meta svg {
+  color: var(--m13-ink);
+}
+.m13-procard__cta {
+  grid-area: cta;
+  align-self: end;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  background: var(--color-primary);
+  color: var(--m13-ink);
+  transition:
+    transform var(--transition),
+    background var(--transition);
+
+  &:hover {
+    background: var(--color-primary-light);
+    transform: translateY(-2px);
+  }
+}
+.m13-procard--flag .m13-procard__cta {
+  align-self: center;
+  justify-self: end;
+  background: var(--m13-ink);
+  color: #fff;
+
+  &:hover {
+    background: color-mix(in srgb, var(--m13-ink) 82%, #fff);
+  }
+}
+
+/* B2B in-company block */
+.m13-b2b {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+  margin-top: var(--space-2xl);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-dark);
+  color: #fff;
+}
+.m13-b2b__media {
+  align-self: stretch;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    min-height: 240px;
+    object-fit: cover;
+    display: block;
+  }
+}
+.m13-b2b__title {
+  margin-top: var(--space-sm);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.m13-b2b__text {
+  margin-top: var(--space-md);
+  max-width: 52ch;
+  color: rgba(255, 255, 255, 0.78);
+}
+.m13-b2b__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+
+  li {
+    padding: 0.4rem 0.9rem;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+}
+.m13-b2b__note {
+  margin-top: var(--space-md);
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-style: italic;
+}
+.m13-b2b .m13-btn {
+  margin-top: var(--space-lg);
+}
+
+@include respond-to(lg) {
+  .m13-progrid {
+    grid-template-columns: 1fr;
+  }
+  .m13-procard--flag {
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      'icon body'
+      'cta  cta';
+    align-items: start;
+  }
+  .m13-procard--flag .m13-procard__cta {
+    align-self: end;
+    justify-self: start;
+  }
+  .m13-b2b {
+    grid-template-columns: 1fr;
+  }
+  .m13-b2b__media img {
+    min-height: 200px;
+  }
+}
+@include respond-to(sm) {
+  .m13-procard,
+  .m13-procard--flag {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'icon'
+      'body'
+      'cta';
+  }
+  .m13-catalog__sub {
+    font-size: 1rem;
+  }
+}

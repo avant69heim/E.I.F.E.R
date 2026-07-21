@@ -1,0 +1,95 @@
+@use 'mixins' as *;
+
+/* Hero
+   The sticky header occupies flow space above the hero, so subtract its
+   height — otherwise the CTA row falls below the first viewport. */
+.m13-hero {
+  position: relative;
+  min-height: calc(100vh - var(--m13-head-h));
+  min-height: calc(100svh - var(--m13-head-h));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: clamp(2rem, 6vw, 5rem);
+  overflow: hidden;
+  color: #fff;
+}
+.m13-hero__video,
+.m13-hero__scrim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.m13-hero__video {
+  object-fit: cover;
+  z-index: 0;
+}
+.m13-hero__scrim {
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0.35) 0%, rgba(10, 10, 10, 0.5) 45%, rgba(10, 10, 10, 0.9) 100%);
+}
+.m13-hero__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+.m13-hero__badge {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.m13-hero__title {
+  margin-top: var(--space-md);
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+}
+.m13-line {
+  display: block;
+  font-size: clamp(3rem, 15vw, 13rem);
+  font-weight: 700;
+}
+.m13-grad {
+  background: linear-gradient(90deg, var(--color-primary), #ffffff 50%, var(--color-primary));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: m13-shine 6s linear infinite;
+}
+@keyframes m13-shine {
+  to {
+    background-position: -200% 0;
+  }
+}
+.m13-hero__sub {
+  margin-top: var(--space-lg);
+  max-width: 52ch;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  color: rgba(255, 255, 255, 0.82);
+}
+.m13-hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+@include respond-to(md) {
+  .m13-hero__cta {
+    gap: var(--space-sm);
+  }
+}
+@include respond-to(sm) {
+  /* Full-width stacked CTAs: bigger tap targets on phones. */
+  .m13-hero__cta .m13-btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}

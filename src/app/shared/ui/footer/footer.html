@@ -1,0 +1,62 @@
+<footer class="footer">
+  <div class="footer__top footer__bleed">
+    <div class="footer__brandcol">
+      <a class="footer__logo" href="#top">
+        <img [src]="brand().logo" [alt]="brand().name" width="30" height="30" />
+        <span>{{ brand().name }}</span>
+      </a>
+      <p class="footer__tagline">{{ content().tagline }}</p>
+
+      <ul class="footer__socials">
+        @for (social of socials; track social.label) {
+          <li>
+            <a
+              class="footer__social"
+              [href]="social.href"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="social.label"
+              [attr.title]="social.label"
+            >
+              @switch (social.icon) {
+                @case ('instagram') {
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" />
+                  </svg>
+                }
+                @case ('tiktok') {
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                    <path d="M16.5 3c.4 2.3 1.7 3.7 4 4v3c-1.4.1-2.7-.3-4-1v6.2c0 3.4-2.7 6-6 6-3.3 0-6-2.7-6-6 0-3.2 2.5-5.8 5.7-6v3.1c-1.5.2-2.6 1.5-2.6 3 0 1.6 1.3 2.9 2.9 2.9 1.6 0 2.9-1.3 2.9-3V3z" />
+                  </svg>
+                }
+              }
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <nav class="footer__cols">
+      @for (column of content().columns; track column.title) {
+        <div class="footer__col">
+          <h3 class="footer__col-title">{{ column.title }}</h3>
+          <ul>
+            @for (link of column.links; track link.label) {
+              <li><a class="footer__link" [href]="link.href">{{ link.label }}</a></li>
+            }
+          </ul>
+        </div>
+      }
+    </nav>
+  </div>
+
+  <div class="footer__bar footer__bleed">
+    <p class="footer__copy">© {{ year }} {{ brand().name }}. Todos los derechos reservados.</p>
+    <p class="footer__credit">
+      Desarrollado por
+      <a class="footer__credit-link" href="https://www.vortexautonomy.com/" target="_blank" rel="noopener noreferrer">Vortex Autonomy</a>
+    </p>
+  </div>
+</footer>

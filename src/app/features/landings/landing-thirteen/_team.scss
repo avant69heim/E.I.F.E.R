@@ -1,0 +1,177 @@
+@use 'mixins' as *;
+
+/* Direction (full-bleed split) + instructor team grid */
+.m13-teacher {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+}
+.m13-teacher__media {
+  position: relative;
+  min-height: 62vh;
+
+  img {
+    width: 100%;
+    height: 100%;
+    min-height: 62vh;
+    object-fit: cover;
+    display: block;
+  }
+}
+.m13-teacher__badge {
+  position: absolute;
+  top: var(--space-lg);
+  left: var(--space-lg);
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--m13-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.m13-teacher__copy {
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+.m13-teacher__text {
+  margin-top: var(--space-md);
+  max-width: 52ch;
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+}
+.m13-cert-label {
+  display: block;
+  margin-top: var(--space-lg);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  color: var(--m13-accent-text);
+}
+.m13-creds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: var(--radius-full);
+    border: 1px solid color-mix(in srgb, var(--color-primary) 35%, var(--color-border));
+    background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    svg {
+      color: var(--m13-accent-text);
+    }
+  }
+}
+.m13-teacher__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xl);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+}
+.m13-teacher__v {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+}
+.m13-teacher__l {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+.m13-teacher__spec {
+  margin-top: var(--space-lg);
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-top: var(--space-xs);
+  }
+
+  li {
+    color: var(--color-text-muted);
+    font-weight: 600;
+  }
+}
+.m13-teacher__spec-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  color: var(--m13-accent-text);
+}
+
+/* Instructor team grid */
+.m13-members {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+.m13-members__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+.m13-member {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-alt);
+
+  img {
+    border-radius: 50%;
+    background: var(--color-bg);
+  }
+}
+.m13-member__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.m13-member__role {
+  margin-top: 2px;
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+}
+
+@include respond-to(lg) {
+  .m13-teacher {
+    grid-template-columns: 1fr;
+  }
+  .m13-teacher__media {
+    min-height: 44vh;
+
+    img {
+      min-height: 44vh;
+    }
+  }
+  .m13-members__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@include respond-to(md) {
+  .m13-teacher__stats {
+    gap: var(--space-lg);
+  }
+}
+@include respond-to(sm) {
+  .m13-teacher__stats {
+    gap: var(--space-md);
+  }
+  .m13-members__grid {
+    grid-template-columns: 1fr;
+  }
+}

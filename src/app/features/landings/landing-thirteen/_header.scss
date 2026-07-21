@@ -1,0 +1,63 @@
+@use 'mixins' as *;
+
+/* Sticky header */
+.m13-head {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--color-surface) 78%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+}
+.m13-head__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  height: var(--m13-head-h);
+}
+.m13-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-right: auto;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+
+  img {
+    border-radius: 50%;
+    background: #fff;
+    object-fit: cover;
+  }
+}
+.m13-nav {
+  display: flex;
+  gap: var(--space-lg);
+
+  a {
+    color: var(--color-text-muted);
+    font-weight: 500;
+
+    &:hover {
+      color: var(--color-text);
+    }
+  }
+}
+.m13-head__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+@include respond-to(md) {
+  .m13-nav {
+    display: none;
+  }
+}
+@include respond-to(sm) {
+  .m13-head__actions .m13-btn {
+    display: none;
+  }
+}

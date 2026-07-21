@@ -1,0 +1,31 @@
+@use 'mixins' as *;
+
+/* Marquee — lime ribbon of academy areas */
+.m13-marquee {
+  background: var(--color-primary);
+  color: var(--m13-ink);
+  overflow: hidden;
+  white-space: nowrap;
+  padding-block: 0.9rem;
+}
+.m13-marquee__track {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-lg);
+  animation: m13-scroll 22s linear infinite;
+
+  span {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 1.1rem;
+  }
+}
+.m13-dot {
+  font-size: 0.5rem;
+}
+@keyframes m13-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}

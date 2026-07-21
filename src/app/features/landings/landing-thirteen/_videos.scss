@@ -1,0 +1,117 @@
+@use 'mixins' as *;
+
+/* Video gallery */
+.m13-videos {
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+}
+.m13-vgrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-lg);
+}
+.m13-vcard {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.m13-vcard--wide {
+  grid-column: span 2;
+}
+.m13-vbtn {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  transition: transform var(--transition);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10, 10, 10, 0.05) 30%, rgba(10, 10, 10, 0.85));
+  }
+
+  &:hover {
+    transform: scale(1.01);
+  }
+}
+.m13-vcard--wide .m13-vbtn {
+  aspect-ratio: 16 / 9;
+}
+.m13-vplay {
+  position: absolute;
+  z-index: 1;
+  top: var(--space-md);
+  right: var(--space-md);
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  padding-left: 3px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--m13-ink);
+  box-shadow: var(--shadow-md);
+}
+.m13-vmeta {
+  position: absolute;
+  z-index: 1;
+  left: var(--space-lg);
+  right: var(--space-lg);
+  bottom: var(--space-lg);
+  display: grid;
+  gap: 4px;
+}
+.m13-vtag {
+  justify-self: start;
+  padding: 0.15rem 0.65rem;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--m13-ink);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.m13-vtitle {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+@include respond-to(lg) {
+  .m13-vgrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@include respond-to(md) {
+  .m13-vgrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .m13-vplay {
+    width: 42px;
+    height: 42px;
+  }
+  .m13-vmeta {
+    left: var(--space-sm);
+    right: var(--space-sm);
+    bottom: var(--space-sm);
+  }
+  .m13-vtitle {
+    font-size: 1rem;
+  }
+}
+@include respond-to(sm) {
+  .m13-vplay {
+    width: 38px;
+    height: 38px;
+  }
+  .m13-vtitle {
+    font-size: 0.92rem;
+  }
+  .m13-vtag {
+    font-size: 0.66rem;
+  }
+}

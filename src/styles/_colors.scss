@@ -1,0 +1,70 @@
+/**
+ * CENTRAL COLOR SYSTEM — single source of truth for the whole app.
+ *
+ * To re-theme the entire project, edit ONLY this file.
+ * To re-skin a single landing, override these same custom properties on
+ * that landing's `:host` (see features/landings/*). Never hardcode hex
+ * values inside components: always consume colors via `var(--color-*)`.
+ */
+:root {
+  /* Brand */
+  --color-primary: #4f46e5;
+  --color-primary-dark: #3730a3;
+  --color-primary-light: #818cf8;
+  --color-primary-soft: #eef2ff;
+
+  --color-secondary: #06b6d4;
+  --color-accent: #f59e0b;
+
+  /* Surfaces */
+  --color-bg: #ffffff;
+  --color-bg-alt: #f7f8fc;
+  --color-surface: #ffffff;
+  --color-surface-dark: #0f172a;
+  --color-overlay: rgba(15, 23, 42, 0.55);
+
+  /* Borders */
+  --color-border: #e6e8ef;
+
+  /* Text */
+  --color-text: #0f172a;
+  --color-text-muted: #64748b;
+  --color-text-inverse: #ffffff;
+
+  /* Feedback */
+  --color-success: #16a34a;
+  --color-success-soft: #dcfce7;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fee2e2;
+
+  /* Composed gradients (derived from brand tokens above) */
+  --gradient-brand: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  --gradient-soft: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--color-primary) 12%, var(--color-bg)),
+    var(--color-bg)
+  );
+}
+
+/**
+ * Dark theme — applied when <html data-theme="dark"> (set by ThemeService and
+ * the inline boot script in index.html). Only NEUTRAL tokens flip here; each
+ * landing keeps controlling its own accent via :host, so theming stays
+ * centralized and additive.
+ */
+:root[data-theme='dark'] {
+  --color-bg: #0b1120;
+  --color-bg-alt: #0f1830;
+  --color-surface: #141d33;
+  --color-surface-dark: #060a14;
+  --color-overlay: rgba(2, 6, 23, 0.62);
+
+  --color-border: #26314c;
+
+  --color-text: #e6eaf3;
+  --color-text-muted: #98a4ba;
+
+  --color-success-soft: #064e3b;
+  --color-danger: #f87171;
+  --color-danger-soft: #4c1d1d;
+}

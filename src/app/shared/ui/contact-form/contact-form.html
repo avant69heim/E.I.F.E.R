@@ -1,0 +1,227 @@
+<section class="section" id="contact">
+  <div class="contact" [class.contact--3col]="!!content().person">
+    <div class="contact__intro">
+      <span class="section__eyebrow">{{ content().eyebrow }}</span>
+      <h2 class="contact__title">{{ content().title }}</h2>
+      <p class="contact__subtitle">{{ content().subtitle }}</p>
+
+      @if (content().person; as person) {
+        <div class="contact__person">
+          <img class="contact__avatar" [src]="person.avatar" [alt]="person.name" width="56" height="56" />
+          <div>
+            <p class="contact__name">{{ person.name }}</p>
+            <p class="contact__role">{{ person.role }}</p>
+          </div>
+        </div>
+
+        <ul class="contact__lines">
+          <li>
+            <a class="contact__line" [href]="person.phoneHref">
+              <span class="contact__ic">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d="M6.6 10.8a12 12 0 0 0 6.6 6.6l2-2a1 1 0 0 1 1-.27 8 8 0 0 0 2.6.42 1 1 0 0 1 1 1V19a1 1 0 0 1-1 1A16 16 0 0 1 4 4a1 1 0 0 1 1-1h2.4a1 1 0 0 1 1 1 8 8 0 0 0 .42 2.6 1 1 0 0 1-.27 1z" />
+                </svg>
+              </span>
+              <span>{{ person.phone }}</span>
+            </a>
+          </li>
+          @if (person.phone2) {
+            <li>
+              <a class="contact__line" [href]="person.phone2Href">
+                <span class="contact__ic">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                    <path d="M6.6 10.8a12 12 0 0 0 6.6 6.6l2-2a1 1 0 0 1 1-.27 8 8 0 0 0 2.6.42 1 1 0 0 1 1 1V19a1 1 0 0 1-1 1A16 16 0 0 1 4 4a1 1 0 0 1 1-1h2.4a1 1 0 0 1 1 1 8 8 0 0 0 .42 2.6 1 1 0 0 1-.27 1z" />
+                  </svg>
+                </span>
+                <span>{{ person.phone2 }}</span>
+              </a>
+            </li>
+          }
+          <li>
+            <a class="contact__line" [href]="'mailto:' + person.email">
+              <span class="contact__ic">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m4 7 8 6 8-6" />
+                </svg>
+              </span>
+              <span>{{ person.email }}</span>
+            </a>
+          </li>
+        </ul>
+
+        <a
+          class="contact__wa"
+          [href]="person.whatsappHref"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path d="M12 2a10 10 0 0 0-8.7 15L2 22l5-1.3A10 10 0 1 0 12 2zm5 13.7c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-1-.3-1.6-.6-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.5-.3.3c-.1.1-.3.3-.1.6.2.4.9 1.4 1.9 2.3 1.3 1.1 2.3 1.4 2.6 1.6.2.1.4.1.6-.1l.7-.9c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.2.5.4z" />
+          </svg>
+          Escríbenos por WhatsApp
+        </a>
+      }
+    </div>
+
+    @if (content().person; as person) {
+      <div class="contact__info">
+        <span class="contact__info-title">Información</span>
+        @if (person.details; as details) {
+          <ul class="contact__details">
+            @for (detail of details; track detail.label) {
+              <li class="contact__detail">
+                <span class="contact__ic contact__ic--soft">
+                  @switch (detail.icon) {
+                    @case ('clock') {
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7.5V12l3 2" />
+                      </svg>
+                    }
+                    @case ('globe') {
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M3 12h18" />
+                        <path d="M12 3a14 14 0 0 1 0 18" />
+                        <path d="M12 3a14 14 0 0 0 0 18" />
+                      </svg>
+                    }
+                    @case ('bolt') {
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                        <path d="M13 2 4 14h6l-1 8 9-12h-6z" />
+                      </svg>
+                    }
+                    @case ('phone') {
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                        <path d="M6.6 10.8a12 12 0 0 0 6.6 6.6l2-2a1 1 0 0 1 1-.27 8 8 0 0 0 2.6.42 1 1 0 0 1 1 1V19a1 1 0 0 1-1 1A16 16 0 0 1 4 4a1 1 0 0 1 1-1h2.4a1 1 0 0 1 1 1 8 8 0 0 0 .42 2.6 1 1 0 0 1-.27 1z" />
+                      </svg>
+                    }
+                  }
+                </span>
+                <div>
+                  <span class="contact__detail-label">{{ detail.label }}</span>
+                  <span class="contact__detail-value">{{ detail.value }}</span>
+                </div>
+              </li>
+            }
+          </ul>
+        }
+        <p class="contact__note">
+          Primera asesoría <strong>gratuita</strong> para elegir tu programa. Sin compromiso y plazas limitadas.
+        </p>
+      </div>
+    }
+
+    <div class="contact__card">
+      @if (submitted()) {
+        <div class="contact__success" role="status">
+          <svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true">
+            <path
+              d="M20 6 9 17l-5-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <h3>¡Solicitud enviada!</h3>
+          <p>Gracias por tu interés. Te contactaremos muy pronto.</p>
+          <button type="button" class="btn btn--ghost" (click)="newRequest()">
+            Enviar otra solicitud
+          </button>
+        </div>
+      } @else {
+        <form class="form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+          <div class="form__row">
+            <div class="field">
+              <label class="field__label" for="name">Nombre</label>
+              <input
+                id="name"
+                class="field__input"
+                type="text"
+                formControlName="name"
+                placeholder="Tu nombre"
+                [class.is-invalid]="showError('name')"
+              />
+              @if (showError('name')) {
+                <small class="field__error">Introduce tu nombre (mínimo 2 caracteres).</small>
+              }
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="email">Email</label>
+              <input
+                id="email"
+                class="field__input"
+                type="email"
+                formControlName="email"
+                placeholder="tucorreo@email.com"
+                [class.is-invalid]="showError('email')"
+              />
+              @if (showError('email')) {
+                <small class="field__error">Introduce un email válido.</small>
+              }
+            </div>
+          </div>
+
+          <div class="form__row">
+            <div class="field">
+              <label class="field__label" for="phone">
+                Teléfono <span class="field__hint">(opcional)</span>
+              </label>
+              <input
+                id="phone"
+                class="field__input"
+                type="tel"
+                formControlName="phone"
+                placeholder="+34 600 000 000"
+              />
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="interest">Curso de interés</label>
+              <select
+                id="interest"
+                class="field__input"
+                formControlName="interest"
+                [class.is-invalid]="showError('interest')"
+              >
+                <option value="" disabled>Selecciona una opción</option>
+                @for (option of interests(); track option.value) {
+                  <option [value]="option.value">{{ option.label }}</option>
+                }
+              </select>
+              @if (showError('interest')) {
+                <small class="field__error">Selecciona un curso de interés.</small>
+              }
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="message">¿Qué te gustaría aprender?</label>
+            <textarea
+              id="message"
+              class="field__input field__input--area"
+              formControlName="message"
+              rows="4"
+              placeholder="Cuéntanos tus objetivos..."
+              [class.is-invalid]="showError('message')"
+            ></textarea>
+            @if (showError('message')) {
+              <small class="field__error">Escribe al menos 10 caracteres.</small>
+            }
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--block">
+            Solicitar información
+          </button>
+        </form>
+      }
+    </div>
+  </div>
+</section>

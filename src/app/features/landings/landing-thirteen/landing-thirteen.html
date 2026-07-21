@@ -1,0 +1,341 @@
+<header class="m13-head">
+  <div class="m13-head__inner m13-bleed">
+    <a class="m13-brand" href="#top">
+      <img [src]="brand.logo" [alt]="brand.name" width="30" height="30" />
+      <span>{{ brand.name }}</span>
+    </a>
+    <nav class="m13-nav">
+      @for (link of nav; track link.href) {
+        <a [href]="link.href">{{ link.label }}</a>
+      }
+    </nav>
+    <div class="m13-head__actions">
+      <app-theme-toggle />
+      <a class="m13-btn m13-btn--solid" [href]="hero.primary.href">{{ hero.primary.label }}</a>
+    </div>
+  </div>
+</header>
+
+<section class="m13-hero" id="top">
+  <video
+    class="m13-hero__video"
+    appAutoplay
+    [poster]="hero.poster"
+    autoplay
+    loop
+    muted
+    playsinline
+    aria-hidden="true"
+  >
+    <!-- Order matters: the first matching source wins. -->
+    <source [src]="hero.videoSrcPortrait" type="video/mp4" media="(orientation: portrait)" />
+    <source [src]="hero.videoSrc" type="video/mp4" />
+  </video>
+  <div class="m13-hero__scrim"></div>
+
+  <div class="m13-hero__inner m13-bleed">
+    <span class="m13-hero__badge">{{ hero.badge }}</span>
+    <h1 class="m13-hero__title">
+      <span class="m13-line">{{ hero.titleTop }}</span>
+      <span class="m13-line m13-grad">{{ hero.titleAccent }}</span>
+    </h1>
+    <p class="m13-hero__sub">{{ hero.sub }}</p>
+    <div class="m13-hero__cta">
+      <a class="m13-btn m13-btn--solid" [href]="hero.primary.href">{{ hero.primary.label }}</a>
+      <a class="m13-btn m13-btn--glass" [href]="hero.secondary.href">{{ hero.secondary.label }}</a>
+    </div>
+  </div>
+</section>
+
+<div class="m13-marquee" aria-hidden="true">
+  <div class="m13-marquee__track">
+    @for (word of marquee; track word) {
+      <span>{{ word }}</span><span class="m13-dot">●</span>
+    }
+    @for (word of marquee; track $index) {
+      <span>{{ word }}</span><span class="m13-dot">●</span>
+    }
+  </div>
+</div>
+
+<section class="m13-statsband">
+  <div class="m13-bleed m13-stats">
+    @for (stat of stats; track stat.label) {
+      <div class="m13-stat">
+        <span class="m13-stat__v">{{ stat.value }}</span>
+        <span class="m13-stat__l">{{ stat.label }}</span>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Catalog: leads the page under the academy framing. Courses (individual)
+     first, then B2B in-company workshops with their own conversion path. -->
+<section class="m13-catalog m13-bleed" id="catalog">
+  <header class="m13-sec-head">
+    <span class="m13-eyebrow">{{ catalog.eyebrow }}</span>
+    <h2 class="m13-h2">{{ catalog.title }}</h2>
+    <p class="m13-catalog__sub">{{ catalog.text }}</p>
+  </header>
+
+  <h3 class="m13-cat-label">Cursos · Inscripción individual</h3>
+  <ul class="m13-progrid">
+    @for (course of catalog.courses; track course.name) {
+      <li class="m13-procard" [class.m13-procard--flag]="course.featured">
+        <span class="m13-procard__icon">
+          @switch (course.icon) {
+            @case ('language') {
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h10" /><path d="M7 3v2c0 4.4-2.7 8-5 9" /><path d="M4 9c0 2.4 3.1 4.5 6 5" /><path d="m12 20 4-9 4 9" /><path d="M14.5 16h5" /></svg>
+            }
+            @case ('health') {
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18" /><path d="M3 12h18" /><rect x="3" y="3" width="18" height="18" rx="4" /></svg>
+            }
+            @case ('ai') {
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" /><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2" /></svg>
+            }
+          }
+        </span>
+        <div class="m13-procard__body">
+          <div class="m13-procard__head">
+            <h4 class="m13-procard__name">{{ course.name }}</h4>
+            @if (course.featured) {
+              <span class="m13-procard__flag">Insignia</span>
+            }
+          </div>
+          <p class="m13-procard__text">{{ course.text }}</p>
+          <ul class="m13-procard__meta">
+            @if (course.duration) {
+              <li>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7.5V12l3 2" /></svg>
+                {{ course.duration }}
+              </li>
+            }
+            @if (course.mode) {
+              <li>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></svg>
+                {{ course.mode }}
+              </li>
+            }
+          </ul>
+        </div>
+        <a class="m13-procard__cta" href="#contact">Inscríbete</a>
+      </li>
+    }
+  </ul>
+
+  <div class="m13-b2b">
+    <figure class="m13-b2b__media">
+      <img [src]="catalog.b2b.image" alt="Formación in-company en la Academia E.I.F.E.R" width="890" height="720" loading="lazy" />
+    </figure>
+    <div class="m13-b2b__body">
+      <span class="m13-cat-label m13-cat-label--ondark">{{ catalog.b2b.label }}</span>
+      <h3 class="m13-b2b__title">{{ catalog.b2b.title }}</h3>
+      <p class="m13-b2b__text">{{ catalog.b2b.text }}</p>
+      <ul class="m13-b2b__tags">
+        @for (workshop of catalog.workshops; track workshop.name) {
+          <li>{{ workshop.name }}</li>
+        }
+      </ul>
+      <p class="m13-b2b__note">{{ catalog.note }}</p>
+      <a class="m13-btn m13-btn--solid" [href]="catalog.b2b.cta.href">{{ catalog.b2b.cta.label }}</a>
+    </div>
+  </div>
+</section>
+
+<!-- Flagship English course: a single distinguished band. -->
+<section class="m13-band m13-band--rev" id="flagship">
+  <div class="m13-band__media">
+    <img [src]="flagship.image" [alt]="flagship.title" width="1200" height="860" loading="lazy" />
+  </div>
+  <div class="m13-band__copy m13-bleed">
+    <span class="m13-flag-badge">{{ flagship.badge }}</span>
+    <span class="m13-eyebrow">{{ flagship.eyebrow }}</span>
+    <h2 class="m13-h2">{{ flagship.title }}</h2>
+    <p class="m13-band__text">{{ flagship.text }}</p>
+    <ul class="m13-checks">
+      @for (bullet of flagship.bullets; track bullet) {
+        <li>{{ bullet }}</li>
+      }
+    </ul>
+    <a class="m13-btn m13-btn--solid m13-band__cta" [href]="flagship.cta.href">{{ flagship.cta.label }}</a>
+  </div>
+</section>
+
+<section class="m13-method m13-bleed" id="method">
+  <header class="m13-sec-head">
+    <span class="m13-eyebrow">{{ method.eyebrow }}</span>
+    <h2 class="m13-h2">{{ method.title }}</h2>
+    <p class="m13-method__sub">{{ method.subtitle }}</p>
+  </header>
+  <ol class="m13-steps">
+    @for (step of method.steps; track step.no) {
+      <li class="m13-step">
+        <span class="m13-step__num">{{ step.no }}</span>
+        <span class="m13-step__icon">
+          @switch (step.icon) {
+            @case ('search') {
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
+            }
+            @case ('waves') {
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8c2-2.5 4-2.5 6 0s4 2.5 6 0 4-2.5 6 0" /><path d="M3 13c2-2.5 4-2.5 6 0s4 2.5 6 0 4-2.5 6 0" /><path d="M3 18c2-2.5 4-2.5 6 0s4 2.5 6 0 4-2.5 6 0" /></svg>
+            }
+            @case ('layers') {
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5z" /><path d="m2 13 10 5 10-5" /></svg>
+            }
+            @case ('award') {
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6" /><path d="M9 14l-1.5 7 4.5-3 4.5 3-1.5-7" /></svg>
+            }
+          }
+        </span>
+        <h3 class="m13-step__title">{{ step.title }}</h3>
+        <p class="m13-step__text">{{ step.text }}</p>
+      </li>
+    }
+  </ol>
+</section>
+
+<section id="team">
+  <div class="m13-teacher">
+    <div class="m13-teacher__media">
+      <img [src]="team.image" [alt]="team.title" width="1160" height="650" loading="lazy" />
+      <span class="m13-teacher__badge">{{ team.level }}</span>
+    </div>
+    <div class="m13-teacher__copy m13-bleed">
+      <span class="m13-eyebrow">{{ team.eyebrow }}</span>
+      <h2 class="m13-h2">{{ team.title }}</h2>
+      <p class="m13-teacher__text">{{ team.text }}</p>
+      <span class="m13-cert-label">Certificaciones</span>
+      <ul class="m13-creds">
+        @for (cred of team.credentials; track cred) {
+          <li>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                 stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+            {{ cred }}
+          </li>
+        }
+      </ul>
+      <ul class="m13-teacher__stats">
+        @for (stat of team.stats; track stat.label) {
+          <li>
+            <span class="m13-teacher__v">{{ stat.value }}</span>
+            <span class="m13-teacher__l">{{ stat.label }}</span>
+          </li>
+        }
+      </ul>
+      <div class="m13-teacher__spec">
+        <span class="m13-teacher__spec-label">Especialidades</span>
+        <ul>
+          @for (spec of team.specialties; track spec) {
+            <li>{{ spec }}</li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="m13-members m13-bleed">
+    <span class="m13-eyebrow">{{ team.membersLabel }}</span>
+    <ul class="m13-members__grid">
+      @for (member of team.members; track member.name) {
+        <li class="m13-member">
+          <img [src]="member.avatar" [alt]="member.name" width="64" height="64" loading="lazy" />
+          <div>
+            <p class="m13-member__name">{{ member.name }}</p>
+            <p class="m13-member__role">{{ member.role }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="m13-manifesto" id="manifesto">
+  <div class="m13-manifesto__media">
+    <img [src]="manifesto.image" alt="Innovación y formación en la Academia E.I.F.E.R" width="810" height="1440" loading="lazy" />
+  </div>
+  <div class="m13-manifesto__copy m13-bleed">
+    <span class="m13-eyebrow m13-eyebrow--ondark">{{ manifesto.eyebrow }}</span>
+    <h2 class="m13-h2">{{ manifesto.title }}</h2>
+    <p class="m13-manifesto__text">{{ manifesto.text }}</p>
+    <ul class="m13-pillars">
+      @for (pillar of manifesto.pillars; track pillar.label) {
+        <li class="m13-pillar">
+          <span class="m13-pillar__label">{{ pillar.label }}</span>
+          <p class="m13-pillar__text">{{ pillar.text }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<aside class="m13-quote">
+  <blockquote class="m13-bleed">
+    <p class="m13-quote__text">“{{ quote.text }}”</p>
+    <cite class="m13-quote__author">— {{ quote.author }}</cite>
+  </blockquote>
+</aside>
+
+<section class="m13-videos m13-bleed" id="videos">
+  <header class="m13-sec-head">
+    <span class="m13-eyebrow">{{ gallery.eyebrow }}</span>
+    <h2 class="m13-h2">{{ gallery.title }}</h2>
+  </header>
+  <ul class="m13-vgrid">
+    @for (video of gallery.videos; track video.id) {
+      <li class="m13-vcard">
+        <button
+          type="button"
+          class="m13-vbtn"
+          (click)="play(video.id)"
+          [style.background-image]="'url(' + video.thumb + ')'"
+          [attr.aria-label]="'Reproducir: ' + video.title"
+        >
+          <span class="m13-vplay">
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+              <path d="M8 5v14l11-7z" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="m13-vmeta">
+            <span class="m13-vtag">{{ video.tag }}</span>
+            <span class="m13-vtitle">{{ video.title }}</span>
+          </span>
+        </button>
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="m13-reviews m13-bleed" id="reviews">
+  <header class="m13-sec-head">
+    <span class="m13-eyebrow">{{ reviews.eyebrow }}</span>
+    <h2 class="m13-h2">{{ reviews.title }}</h2>
+  </header>
+  <ul class="m13-rgrid">
+    @for (review of reviews.items; track review.author) {
+      <li class="m13-review">
+        <div class="m13-stars" [attr.aria-label]="review.rating + ' de 5'">
+          @for (star of stars; track star) {
+            <svg class="m13-star" [class.is-on]="star <= review.rating" viewBox="0 0 24 24"
+                 width="16" height="16" fill="currentColor" aria-hidden="true">
+              <path d="M12 2l3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z" />
+            </svg>
+          }
+        </div>
+        <p class="m13-review__text">“{{ review.quote }}”</p>
+        <div class="m13-review__person">
+          <img [src]="review.avatar" [alt]="review.author" width="46" height="46" loading="lazy" />
+          <div>
+            <p class="m13-review__author">{{ review.author }}</p>
+            <p class="m13-review__role">{{ review.role }}</p>
+          </div>
+        </div>
+      </li>
+    }
+  </ul>
+</section>
+
+<app-contact-form [content]="contact" />
+
+<app-footer [brand]="brand" [content]="footer" />

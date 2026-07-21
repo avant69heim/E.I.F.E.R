@@ -1,13 +1,54 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>Frontend</title>
-  <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-</head>
-<body>
-  <app-root></app-root>
-</body>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Academia E.I.F.E.R · Formación profesional e idiomas</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Academia E.I.F.E.R · Espacio de Innovación y Formación Echenique y Rodríguez. +14 cursos y talleres en idiomas, salud y tecnología; curso insignia de Inglés I.T.H. 12 Paso a Paso. Atención 24 h por WhatsApp."
+    />
+    <meta name="theme-color" content="#26346b" />
+
+    <link rel="icon" href="assets/icons/e.i.f.e.r.png" />
+    <link rel="apple-touch-icon" href="assets/icons/e.i.f.e.r.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://e-i-f-e-r.web.app/" />
+    <meta property="og:title" content="Academia E.I.F.E.R · Formación profesional e idiomas" />
+    <meta
+      property="og:description"
+      content="+14 cursos y talleres en idiomas, salud y tecnología. Curso insignia: Inglés I.T.H. 12 Paso a Paso. Formación in-company para empresas. Atención 24 h por WhatsApp."
+    />
+    <meta property="og:image" content="https://e-i-f-e-r.web.app/assets/icons/e.i.f.e.r.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Academia E.I.F.E.R · Formación profesional e idiomas" />
+    <meta name="twitter:image" content="https://e-i-f-e-r.web.app/assets/icons/e.i.f.e.r.png" />
+
+    <!-- Apply the saved/system theme before first paint to avoid a flash. -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('et-theme');
+          if (t !== 'dark' && t !== 'light') {
+            t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          document.documentElement.dataset.theme = t;
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&family=Fraunces:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+    />
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
 </html>

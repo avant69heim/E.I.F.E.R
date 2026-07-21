@@ -1,0 +1,65 @@
+@use 'mixins' as *;
+
+/* Reviews */
+.m13-reviews {
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+}
+.m13-rgrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+.m13-review {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-xl);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-alt);
+}
+.m13-stars {
+  display: flex;
+  gap: 3px;
+}
+.m13-star {
+  color: var(--color-border);
+}
+.m13-star.is-on {
+  color: #f59e0b;
+}
+.m13-review__text {
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+.m13-review__person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: auto;
+
+  img {
+    border-radius: 50%;
+  }
+}
+.m13-review__author {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.m13-review__role {
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+}
+
+@include respond-to(lg) {
+  .m13-rgrid {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+    margin-inline: auto;
+  }
+}
+@include respond-to(sm) {
+  .m13-review__text {
+    font-size: 1rem;
+  }
+}

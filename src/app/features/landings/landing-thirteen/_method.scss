@@ -1,0 +1,94 @@
+@use 'mixins' as *;
+
+/* Method */
+.m13-method {
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+}
+.m13-method__sub {
+  margin-top: var(--space-sm);
+  max-width: 60ch;
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+}
+.m13-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+}
+.m13-step {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-xl);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-primary) 6%, var(--color-bg-alt)),
+    var(--color-bg-alt)
+  );
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-primary), transparent);
+  }
+
+  &:hover {
+    transform: translateY(-6px);
+    border-color: var(--color-primary);
+    box-shadow: 0 20px 44px color-mix(in srgb, var(--color-primary) 20%, transparent);
+  }
+}
+.m13-step__num {
+  position: absolute;
+  top: var(--space-lg);
+  right: var(--space-lg);
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(120deg, var(--color-primary), var(--color-primary-light));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.m13-step__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-primary) 16%, transparent);
+  color: var(--m13-accent-text);
+}
+.m13-step__title {
+  margin-top: var(--space-lg);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+}
+.m13-step__text {
+  margin-top: var(--space-xs);
+  color: var(--color-text-muted);
+}
+
+@include respond-to(lg) {
+  .m13-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@include respond-to(md) {
+  .m13-steps {
+    grid-template-columns: 1fr;
+  }
+}
+@include respond-to(sm) {
+  .m13-method__sub {
+    font-size: 1rem;
+  }
+}
