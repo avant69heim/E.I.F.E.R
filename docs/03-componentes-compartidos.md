@@ -9,6 +9,10 @@ Formulario de captación de leads (Reactive Forms) + panel de información + tar
 - **Validación:** nombre (min 2), email válido, mensaje (min 10); teléfono opcional.
   Los errores se muestran **solo al salir del campo o al enviar** (`touched`), nunca
   mientras se escribe. Un error no desplaza al campo vecino (`align-items: start`).
+- **Curso de interés:** `<select>` **obligatorio** alimentado por `ContactContent.interests`
+  (data-driven; si la landing no lo provee, cae a una opción genérica). Segmenta los leads
+  por programa. Sustituyó al antiguo campo "Nivel de inglés" —específico de idiomas— al
+  reenfocar el sitio como academia (ver doc 06 §3.5).
 - **⚠️ Sin backend:** `onSubmit()` solo muestra el estado de éxito local. Conectar API real
   (Firebase Functions / Firestore / servicio de email) es el pendiente #1 del proyecto.
 - Los datos del panel (teléfonos, horario, ubicación) vienen de `PROFESSOR.details`
@@ -56,9 +60,15 @@ Conmutador claro/oscuro del header. Ver mecánica completa en el doc 01.
 
 ## Modelos (`core/models/landing.model.ts`)
 
-Solo contienen lo que se usa: `BrandInfo`, `NavLink`, `ContactDetail`, `ContactPerson`
-(con `phone2` opcional), `ContactContent`, `FooterColumn`, `FooterContent`.
-Todo lo demás se eliminó en la purga (ver doc 06).
+**Compartidos:** `BrandInfo`, `NavLink`, `ContactDetail`, `ContactPerson`
+(con `phone2` opcional), `ContactContent` (con `interests?` para el select del formulario),
+`FooterColumn`, `FooterContent`, `SelectOption`.
+
+**Vistas de la landing-13** (extraídas del componente al reenfocar a academia, doc 06 §3.5):
+`Program` (curso o taller, `category: 'course' | 'workshop'`), `Flagship` (banda insignia),
+`TeamMember` (instructor del equipo) y `VideoCard` (tarjeta de TikTok).
+
+Cada interfaz contiene solo lo que se usa; lo demás se eliminó en la purga (ver doc 06).
 
 ## Datos de contacto (`core/contact/professor.ts`)
 

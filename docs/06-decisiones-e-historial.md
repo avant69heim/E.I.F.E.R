@@ -73,6 +73,14 @@ inglés I.T.H. 12 como **curso insignia**, no como la oferta completa. Cambios:
 insignia, los 3 instructores de muestra y las reseñas. Asset `english-class.svg`
 quedó sin uso tras fusionar las bandas (no se borró por si se reutiliza).
 
+## 3.6. Repositorio y redespliegue (21-07-2026)
+
+- Configuración de git saneada: remoto renombrado a `origin`, `master` puesta al día y
+  fijada como rama **estable + por defecto en GitHub**, `feature/dev` como rama de
+  **trabajo** — detalle completo en **doc 07**.
+- Redesplegado a producción (`npm run deploy`) tras el reenfoque a academia. Una cuenta de
+  Firebase sin permisos bloqueó el primer intento; gotcha documentado en **doc 05**.
+
 ## 4. Preparación para producción
 
 - FABs: WhatsApp abajo-izquierda + "volver arriba" abajo-derecha (aparece tras 480px

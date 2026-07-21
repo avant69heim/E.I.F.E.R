@@ -21,6 +21,18 @@ npm run deploy           # build + publica a producción (live)
 Ambos scripts compilan solos (`ng build` incluido). Si la sesión de Google expira:
 `npx firebase login --reauth`.
 
+### ⚠️ Cuenta con acceso al proyecto
+
+El proyecto `e-i-f-e-r` **solo es accesible desde la cuenta de Google que lo posee**
+(rol Owner/Editor en Firebase). Si `firebase deploy` responde:
+
+> *Failed to get Firebase project e-i-f-e-r. Please make sure the project exists and your
+> account has permission to access it.*
+
+…hay una **cuenta equivocada activa**, no un problema del proyecto. Verifica con
+`npx firebase login:list` y cambia con `npx firebase login` a la cuenta correcta.
+(Comprobado el 21-07-2026: una cuenta sin permisos bloqueó el deploy hasta cambiarla.)
+
 ## Configuración (`firebase.json`)
 
 - **Rewrite de SPA:** `** → /index.html`. Sin esto, refrescar el navegador en cualquier

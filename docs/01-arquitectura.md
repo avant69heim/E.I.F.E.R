@@ -19,6 +19,7 @@ frontend/
     ├── index.html             ← metadatos SEO/OG, script anti-FOUC del tema, fuentes
     ├── styles/                ← design tokens globales
     │   ├── _colors.scss       ← paleta clara y oscura ([data-theme='dark'])
+    │   ├── _tokens.scss       ← tipografía, espaciado, radios, sombras, motion
     │   └── _mixins.scss       ← respond-to(sm|md|lg) = 480 / 768 / 1024 px (max-width)
     ├── assets/                ← imágenes, videos, iconos (ver doc 04)
     └── app/
@@ -32,6 +33,8 @@ frontend/
         │       ├── video-modal.service.ts  ← estado global del modal (signal)
         │       └── autoplay-video.directive.ts ← fix de autoplay muted
         ├── features/landings/landing-thirteen/  ← LA página (ts + html + scss)
+        │       scss partido por secciones: el .scss principal es un orquestador que
+        │       hace @use de _header, _hero, _catalog, _flagship, _team, … (ver doc 02)
         └── shared/ui/         ← componentes reutilizables (ver doc 03)
 ```
 
