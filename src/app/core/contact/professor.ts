@@ -11,8 +11,8 @@ export const PROFESSOR: ContactPerson = {
   avatar: 'assets/icons/e.i.f.e.r.png',
   phone: '+58 422-1492355',
   phoneHref: 'tel:+584221492355',
-  whatsapp: '+58 412-5900278',
-  whatsappHref: 'https://wa.me/584125900278',
+  whatsapp: '+58 422-1492355',
+  whatsappHref: 'https://wa.me/584221492355',
   email: 'eiferecheniquerodriguez@gmail.com',
   details: [
     { icon: 'phone', label: 'Teléfono directo', value: '+58 412-5900278' },
