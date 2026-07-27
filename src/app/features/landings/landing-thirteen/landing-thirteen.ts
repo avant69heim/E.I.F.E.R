@@ -54,7 +54,7 @@ export class LandingThirteen {
   };
 
   // Areas of the academy — communicates breadth in a single visual beat.
-  protected readonly marquee = ['Inglés', 'Farmacia', 'Inteligencia Artificial', 'Turismo', 'Liderazgo', 'Ventas', 'Oratoria', 'Hostelería'];
+  protected readonly marquee = ['Inglés', 'Farmacia', 'Inteligencia Artificial', 'Turismo', 'Liderazgo', 'Ventas', 'Oratoria', 'Hotelería'];
 
   // Honest figures sourced from the official E.I.F.E.R brochure — no invented
   // student counts or ratings.
@@ -68,13 +68,10 @@ export class LandingThirteen {
   /** Official training catalog from the E.I.F.E.R brochure (2026).
    *  Courses are sold to individuals; workshops are B2B (in-company). */
   protected readonly catalog = {
-    eyebrow: 'Formación E.I.F.E.R',
-    title: 'Un programa para cada meta profesional',
-    text: 'No solo enseñamos teoría: formación aplicada con metodologías innovadoras, simulaciones prácticas y mentorías personalizadas. Ya seas profesional, emprendedor o estudiante, tenemos un programa para ti.',
     // NOTE: duration/mode on the non-flagship courses are PLACEHOLDER values
     // to fill the cards — replace with the real figures when available.
     courses: [
-      { name: 'Inglés I.T.H. 12 Paso a Paso', category: 'course', icon: 'language', featured: true, duration: '4 meses', mode: 'Online y presencial', text: 'Nuestro curso insignia: domina el inglés con un método probado, paso a paso, desde el primer día.' },
+      { name: '¿Qué es?', category: 'course', icon: 'language', featured: true, duration: '4 meses', mode: 'Online y presencial', text: 'I.T.H. (inglés para Turismo y Hotelería) 12 Paso a Paso es un método práctico y modular diseñado para profesionales y estudiantes. Cada uno de los 12 pasos se centra en una habilidad clave (vocabulario técnico, interacción con clientes, comunicación por escrito, etc.) y se enseña mediante situaciones reales. El método incorpora el principio 20/80: prioriza el 20% del contenido lingüístico y funcional que genera el 80% de la comunicación útil en entornos turísticos, hoteleros y la vida cotidiana.' },
       { name: 'Auxiliar de farmacia', category: 'course', icon: 'health', duration: '3 meses', mode: 'Presencial', text: 'Fórmate para un rol con demanda real en el sector salud.' },
       { name: 'Inteligencia artificial aplicada', category: 'course', icon: 'ai', duration: '8 semanas', mode: 'Online', text: 'Aprende a usar las herramientas que están redefiniendo el trabajo.' },
     ] satisfies readonly Program[],

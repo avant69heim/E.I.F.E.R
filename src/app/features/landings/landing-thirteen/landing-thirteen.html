@@ -72,13 +72,7 @@
 <!-- Catalog: leads the page under the academy framing. Courses (individual)
      first, then B2B in-company workshops with their own conversion path. -->
 <section class="m13-catalog m13-bleed" id="catalog">
-  <header class="m13-sec-head">
-    <span class="m13-eyebrow">{{ catalog.eyebrow }}</span>
-    <h2 class="m13-h2">{{ catalog.title }}</h2>
-    <p class="m13-catalog__sub">{{ catalog.text }}</p>
-  </header>
-
-  <h3 class="m13-cat-label">Cursos · Inscripción individual</h3>
+  <h3 class="m13-cat-label">Formación E.I.F.E.R</h3>
   <ul class="m13-progrid">
     @for (course of catalog.courses; track course.name) {
       <li class="m13-procard" [class.m13-procard--flag]="course.featured">

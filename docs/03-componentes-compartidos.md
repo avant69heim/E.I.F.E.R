@@ -23,7 +23,8 @@ Formulario de captación de leads (Reactive Forms) + panel de información + tar
 Marca + tagline + redes + columnas de enlaces + barra legal.
 
 - Redes: **solo las que existen de verdad** — Instagram (`instagram.com/eifer.er`) y TikTok
-  (⚠️ URL genérica pendiente del perfil real).
+  (⚠️ URL genérica pendiente del enlace real). Las redes se definen en el array `socials`
+  de `footer.ts`.
 - Barra inferior: copyright + firma "Desarrollado por **Vortex Autonomy**"
   (enlace a <https://www.vortexautonomy.com/>).
 - Columnas configurables vía `FooterContent` desde la landing.

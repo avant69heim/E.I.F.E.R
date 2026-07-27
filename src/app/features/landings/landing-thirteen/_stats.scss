@@ -9,6 +9,9 @@
   grid-template-columns: repeat(4, 1fr);
   gap: var(--space-lg);
 }
+.m13-stat {
+  text-align: center;
+}
 .m13-stat__v {
   display: block;
   font-family: var(--font-display);
